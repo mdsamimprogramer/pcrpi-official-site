@@ -12,21 +12,24 @@ import Footer from '../components/Footer';
 
 const Home = () => {
   return (
-    <>
+    <div className="min-h-screen bg-bg text-text overflow-x-hidden font-bengali">
       <Navbar />
-      <HeroSlider />
-      <AboutSection />
-      <ObjectivesSection />
-      <TeamSection />
-      <ActivitiesSection />
-      <MeetingsSection />
-      <CtaBanner />
-      <ConductSection />
-      <FinanceSection />
+
+      <main className="w-full justify-center flex flex-col">
+        <HeroSlider />
+        <AboutSection />
+        <ObjectivesSection />
+        <TeamSection />
+        <ActivitiesSection />
+        <MeetingsSection />
+        <CtaBanner />
+        <ConductSection />
+        <FinanceSection />
+      </main>
+
       <Footer />
-    </>
+    </div>
   );
 };
 
-export default Home; 
-
+export default Home;

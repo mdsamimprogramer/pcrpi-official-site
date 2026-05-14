@@ -51,8 +51,8 @@ const itemVariants = {
 
 const TeamSection = () => {
   return (
-    <section id="team" className="py-[90px] px-5 md:px-10 bg-bg3">
-      <div className="max-w-[1100px] mx-auto">
+    <section id="team" className="w-full py-24 bg-bg3">
+      <div className="max-w-[1200px] w-full mx-auto px-5 md:px-8">
         <SectionHead
           tag="কমিটি"
           title="ক্লাব কাঠামো"
@@ -65,23 +65,23 @@ const TeamSection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[14px]"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
         >
           {positions.map((pos, i) => (
             <motion.div
               key={i}
               variants={itemVariants}
-              className="bg-card border border-border rounded-[12px] px-[20px] py-[16px] flex items-center gap-[14px] transition-all duration-200 hover:border-accent2 hover:translate-x-[5px]"
+              className="w-full bg-card border border-border rounded-xl px-5 py-4 flex items-center gap-4 transition-transform hover:border-accent2 hover:translate-x-1"
             >
-              <div className="w-[42px] h-[42px] rounded-[10px] shrink-0 bg-gradient-to-br from-accent2 to-accent flex items-center justify-center text-[18px]">
+              <div className="w-11 h-11 rounded-lg shrink-0 bg-gradient-to-br from-accent2 to-accent flex items-center justify-center text-lg">
                 {pos.icon}
               </div>
-              <div>
-                <h4 className="text-[0.95rem] font-bold mb-[2px] text-text">
+              <div className="flex-1 overflow-hidden">
+                <h4 className="text-sm md:text-base font-bold mb-0.5 text-text truncate">
                   {pos.title}
                 </h4>
-                <p className="text-[0.78rem] text-muted">{pos.desc}</p>
-                <span className="font-mono text-[11px] text-accent bg-[rgba(0,212,255,0.1)] px-[8px] py-[2px] rounded-[4px] mt-[4px] inline-block">
+                <p className="text-xs text-muted leading-tight truncate">{pos.desc}</p>
+                <span className="font-mono text-[10px] text-accent bg-[rgba(0,212,255,0.1)] px-2 py-0.5 rounded mt-1.5 inline-block">
                   {pos.count}
                 </span>
               </div>
@@ -90,7 +90,7 @@ const TeamSection = () => {
         </motion.div>
 
         {/* Divider */}
-        <hr className="border-none border-t border-border my-[60px]" />
+        <hr className="border-none border-t border-border my-16 w-full" />
 
         {/* Member Types */}
         <SectionHead tag="সদস্যপদ" title="সদস্যের প্রকারভেদ" />
@@ -100,21 +100,21 @@ const TeamSection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[16px] mt-[50px]"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12"
         >
           {memberTypes.map((mem, i) => (
             <motion.div
               key={i}
               variants={itemVariants}
-              className="bg-card border border-border2 rounded-[14px] p-[24px] transition-transform hover:-translate-y-1"
+              className="w-full bg-card border border-border2 rounded-xl p-6 transition-transform hover:-translate-y-1"
             >
-              <div className="font-mono text-[11px] text-accent2 tracking-[2px] mb-[8px]">
+              <div className="font-mono text-xs text-accent2 tracking-widest mb-2 font-bold">
                 {mem.type}
               </div>
-              <h3 className="font-teko text-[1.3rem] font-semibold mb-[8px] text-text">
+              <h3 className="font-teko text-xl font-semibold mb-2 text-text">
                 {mem.title}
               </h3>
-              <p className="text-muted text-[0.88rem] leading-[1.8]">
+              <p className="text-muted text-sm leading-relaxed">
                 {mem.desc}
               </p>
             </motion.div>

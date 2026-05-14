@@ -22,15 +22,15 @@ const financeCards = [
 
 const FinanceSection = () => {
   return (
-    <section id="finance" className="py-[90px] px-5 md:px-10 bg-bg2">
-      <div className="max-w-[1100px] mx-auto">
+    <section id="finance" className="w-full py-24 bg-bg2">
+      <div className="max-w-[1200px] w-full mx-auto px-5 md:px-8">
         <SectionHead
           tag="আর্থিক নীতি"
           title="তহবিল ব্যবস্থাপনা"
           description="গঠনতন্ত্র ধারা ৬ — ক্লাবের আর্থিক নীতিমালা।"
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {financeCards.map((card, i) => (
             <motion.div
               key={i}
@@ -38,9 +38,9 @@ const FinanceSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="bg-card border border-[rgba(255,255,255,0.05)] rounded-[14px] p-[24px] text-[0.9rem] text-muted leading-[1.8] transition-all hover:-translate-y-1 hover:border-[rgba(108,99,255,0.3)] group"
+              className="w-full bg-card border border-[rgba(255,255,255,0.05)] rounded-xl p-6 text-sm text-muted leading-relaxed transition-all hover:-translate-y-1 hover:border-[rgba(108,99,255,0.3)] group"
             >
-              <h4 className="text-text font-teko text-[1.2rem] font-semibold mb-[8px] tracking-[0.5px]">
+              <h4 className="text-text font-teko text-xl font-semibold mb-2 tracking-wide">
                 {card.title}
               </h4>
               <p>{card.desc}</p>

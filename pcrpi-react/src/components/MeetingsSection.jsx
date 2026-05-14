@@ -26,15 +26,15 @@ const meetings = [
 
 const MeetingsSection = () => {
   return (
-    <section id="meetings" className="py-[90px] px-5 md:px-10 bg-bg2">
-      <div className="max-w-[1100px] mx-auto">
+    <section id="meetings" className="w-full py-24 bg-bg2">
+      <div className="max-w-[1200px] w-full mx-auto px-5 md:px-8">
         <SectionHead
           tag="সভাসমূহ"
           title="মিটিং শিডিউল"
           description="গঠনতন্ত্র ধারা ৫ অনুযায়ী সভার নিয়মাবলী।"
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[16px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {meetings.map((meet, i) => (
             <motion.div
               key={i}
@@ -42,15 +42,15 @@ const MeetingsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="bg-card border-l-[3px] border-l-accent border-[rgba(255,255,255,0.05)] rounded-[8px] p-[24px] relative transition-transform hover:-translate-y-[4px]"
+              className="w-full bg-card border-l-[3px] border-l-accent border-[rgba(255,255,255,0.05)] rounded-lg p-6 relative transition-transform hover:-translate-y-1"
             >
-              <div className="font-mono text-[11px] text-accent mb-[10px]">
+              <div className="font-mono text-xs text-accent mb-2.5">
                 {meet.freq}
               </div>
-              <h3 className="font-teko text-[1.35rem] font-semibold mb-[8px] tracking-[0.5px]">
+              <h3 className="font-teko text-xl font-semibold mb-2 tracking-wide">
                 {meet.title}
               </h3>
-              <p className="text-muted text-[0.88rem] leading-[1.8]">
+              <p className="text-muted text-sm leading-relaxed">
                 {meet.desc}
               </p>
             </motion.div>

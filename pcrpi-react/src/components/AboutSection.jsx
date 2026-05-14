@@ -14,21 +14,22 @@ const infoItems = [
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-[90px] px-5 md:px-10 bg-bg2">
-      <div className="max-w-[1100px] mx-auto">
+    <section id="about" className="w-full py-24 bg-bg2">
+      <div className="max-w-[1200px] w-full mx-auto px-5 md:px-8">
         <SectionHead
           tag="পরিচয়"
           title="আমরা কারা?"
           description="একটি অলাভজনক, শিক্ষামূলক ও প্রযুক্তিনির্ভর ক্লাব — Rangpur Polytechnic Institute থেকে।"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[60px] items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Side */}
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
+            className="w-full"
           >
             <h2 className="font-teko text-[clamp(2rem,4vw,2.8rem)] font-bold leading-[1.2] mb-5">
               Programming Club — <span className="text-accent">RPI</span>
@@ -46,7 +47,7 @@ const AboutSection = () => {
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="bg-[rgba(0,212,255,0.07)] border border-border rounded-[6px] px-[14px] py-[5px] text-[12px] text-accent font-mono"
+                  className="bg-[rgba(0,212,255,0.07)] border border-border rounded-md px-3 py-1.5 text-xs text-accent font-mono"
                 >
                   {tag}
                 </span>
@@ -58,34 +59,34 @@ const AboutSection = () => {
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-card border border-border2 rounded-[20px] p-[36px] relative overflow-hidden about-glow"
+            className="w-full bg-card border border-border2 rounded-2xl p-6 sm:p-10 relative overflow-hidden about-glow"
           >
             {/* Logo */}
-            <div className="flex flex-col items-center mb-[28px]">
+            <div className="flex flex-col items-center mb-8">
               <LogoLargeSVG />
-              <div className="font-teko text-[2.5rem] font-bold text-accent tracking-[4px] leading-none">
+              <div className="font-teko text-4xl font-bold text-accent tracking-[4px] leading-none mt-4">
                 PC-RPI
               </div>
-              <div className="text-[0.75rem] text-muted tracking-[2px] text-center mt-1">
+              <div className="text-xs text-muted tracking-[2px] text-center mt-1">
                 PROGRAMMING CLUB — RPI
               </div>
             </div>
 
             {/* Info List */}
-            <ul className="list-none">
+            <ul className="list-none w-full">
               {infoItems.map((item, i) => (
                 <li
                   key={i}
-                  className={`flex items-center gap-3 py-[10px] text-[0.9rem] text-muted ${
+                  className={`flex items-start sm:items-center gap-3 py-3 text-sm text-muted ${
                     i < infoItems.length - 1 ? 'border-b border-[rgba(255,255,255,0.05)]' : ''
                   }`}
                 >
-                  <div className="w-[28px] h-[28px] bg-[rgba(0,212,255,0.1)] rounded-[6px] flex items-center justify-center text-[13px] shrink-0">
+                  <div className="w-8 h-8 bg-[rgba(0,212,255,0.1)] rounded-md flex items-center justify-center text-sm shrink-0">
                     {item.icon}
                   </div>
-                  <div>
+                  <div className="flex-1">
                     <strong className="text-text">{item.label}</strong> {item.value}
                   </div>
                 </li>
@@ -93,7 +94,7 @@ const AboutSection = () => {
             </ul>
 
             {/* Slogan Card */}
-            <div className="bg-gradient-to-br from-[rgba(0,212,255,0.08)] to-[rgba(108,99,255,0.08)] border border-border rounded-[12px] p-[20px] text-center mt-[20px] text-[0.9rem] text-text italic leading-[1.9]">
+            <div className="w-full bg-gradient-to-br from-[rgba(0,212,255,0.08)] to-[rgba(108,99,255,0.08)] border border-border rounded-xl p-5 text-center mt-6 text-sm text-text italic leading-loose">
               "একসাথে শিখি, শেখাই, গড়ি একসাথে —<br />
               ভয় নয়, প্রোগ্রামিং মানেই জয়ের পরিচয়।"
             </div>

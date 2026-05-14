@@ -31,37 +31,59 @@ const activities = [
 
 const ActivitiesSection = () => {
   return (
-    <section id="activities" className="py-[90px] px-5 md:px-10 bg-bg">
-      <div className="max-w-[1100px] mx-auto">
+    <section id="activities" className="w-full py-24 bg-bg">
+      <div className="max-w-[1200px] w-full mx-auto px-5 md:px-8">
         <SectionHead
           tag="কার্যক্রম"
           title="আমরা কী করি?"
           description="গঠনতন্ত্র ধারা ৭ অনুযায়ী ক্লাবের নিয়মিত কার্যক্রমসমূহ।"
         />
 
-        <div className="flex flex-wrap justify-center gap-[20px]">
-          {activities.map((act, i) => (
+        {/* Top Row (3 items) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+          {activities.slice(0, 3).map((act, i) => (
             <motion.div
               key={act.num}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="bg-card border border-border rounded-[16px] p-[28px] flex gap-[20px] transition-transform hover:-translate-y-1 w-full md:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"
-              style={{
-                // Make the last 2 items on desktop 50% width to match the 3-top, 2-bottom design in image
-                flexBasis: i >= 3 ? 'calc(50% - 10px)' : 'calc(33.333% - 14px)',
-                flexGrow: i >= 3 ? 1 : 0,
-              }}
+              className="w-full bg-card border border-border rounded-2xl p-7 flex gap-5 transition-transform hover:-translate-y-1"
             >
-              <div className="font-teko text-[3rem] font-bold text-transparent" style={{ WebkitTextStroke: '1px rgba(0,212,255,0.3)' }}>
+              <div className="font-teko text-5xl font-bold text-transparent shrink-0" style={{ WebkitTextStroke: '1px rgba(0,212,255,0.3)' }}>
                 {act.num}
               </div>
-              <div>
-                <h3 className="font-teko text-[1.4rem] font-semibold mb-[8px] tracking-[0.5px]">
+              <div className="flex-1">
+                <h3 className="font-teko text-2xl font-semibold mb-2 tracking-wide">
                   {act.title}
                 </h3>
-                <p className="text-muted text-[0.9rem] leading-[1.8]">
+                <p className="text-muted text-sm leading-relaxed">
+                  {act.desc}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Bottom Row (2 items) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:px-[16.666%]">
+          {activities.slice(3, 5).map((act, i) => (
+            <motion.div
+              key={act.num}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: (i + 3) * 0.1 }}
+              className="w-full bg-card border border-border rounded-2xl p-7 flex gap-5 transition-transform hover:-translate-y-1"
+            >
+              <div className="font-teko text-5xl font-bold text-transparent shrink-0" style={{ WebkitTextStroke: '1px rgba(0,212,255,0.3)' }}>
+                {act.num}
+              </div>
+              <div className="flex-1">
+                <h3 className="font-teko text-2xl font-semibold mb-2 tracking-wide">
+                  {act.title}
+                </h3>
+                <p className="text-muted text-sm leading-relaxed">
                   {act.desc}
                 </p>
               </div>

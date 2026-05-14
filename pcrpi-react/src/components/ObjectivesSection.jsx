@@ -49,8 +49,8 @@ const itemVariants = {
 
 const ObjectivesSection = () => {
   return (
-    <section id="objectives" className="py-[90px] px-5 md:px-10 bg-bg">
-      <div className="max-w-[1100px] mx-auto">
+    <section id="objectives" className="w-full py-24 bg-bg">
+      <div className="max-w-[1200px] w-full mx-auto px-5 md:px-8">
         <SectionHead
           tag="উদ্দেশ্য"
           title="আমরা কী করতে চাই?"
@@ -61,32 +61,62 @@ const ObjectivesSection = () => {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px]"
+          viewport={{ once: true, margin: "-100px" }}
+          className="flex flex-col gap-6"
         >
-          {objectives.map((obj, i) => (
-            <motion.div
-              key={i}
-              variants={itemVariants}
-              className="bg-card border border-border rounded-[16px] p-[28px] relative overflow-hidden transition-all duration-300 hover:-translate-y-[6px] hover:border-accent group"
-            >
-              {/* Top border glow effect */}
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#00d4ff] to-[#6c63ff] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-              
-              <div
-                className="w-[52px] h-[52px] rounded-[14px] text-[24px] flex items-center justify-center mb-[16px]"
-                style={{ background: obj.bg }}
+          {/* Top Row (3 items) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {objectives.slice(0, 3).map((obj, i) => (
+              <motion.div
+                key={i}
+                variants={itemVariants}
+                className="w-full bg-card border border-border rounded-2xl p-7 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-accent group"
               >
-                {obj.icon}
-              </div>
-              <h3 className="font-teko text-[1.4rem] font-semibold mb-[8px] tracking-[0.5px]">
-                {obj.title}
-              </h3>
-              <p className="text-muted text-[0.9rem] leading-[1.8]">
-                {obj.desc}
-              </p>
-            </motion.div>
-          ))}
+                {/* Top border glow effect */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#00d4ff] to-[#6c63ff] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                
+                <div
+                  className="w-14 h-14 rounded-xl text-2xl flex items-center justify-center mb-5"
+                  style={{ background: obj.bg }}
+                >
+                  {obj.icon}
+                </div>
+                <h3 className="font-teko text-2xl font-semibold mb-2 tracking-wide">
+                  {obj.title}
+                </h3>
+                <p className="text-muted text-sm leading-relaxed">
+                  {obj.desc}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Bottom Row (2 items) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:px-[16.666%]">
+            {objectives.slice(3, 5).map((obj, i) => (
+              <motion.div
+                key={i + 3}
+                variants={itemVariants}
+                className="w-full bg-card border border-border rounded-2xl p-7 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-accent group"
+              >
+                {/* Top border glow effect */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#00d4ff] to-[#6c63ff] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                
+                <div
+                  className="w-14 h-14 rounded-xl text-2xl flex items-center justify-center mb-5"
+                  style={{ background: obj.bg }}
+                >
+                  {obj.icon}
+                </div>
+                <h3 className="font-teko text-2xl font-semibold mb-2 tracking-wide">
+                  {obj.title}
+                </h3>
+                <p className="text-muted text-sm leading-relaxed">
+                  {obj.desc}
+                </p>
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>
