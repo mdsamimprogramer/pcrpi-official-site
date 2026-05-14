@@ -1,0 +1,935 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC-RPI — Programming Club, Rangpur Polytechnic Institute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #060b18;
+    --bg2: #0b1228;
+    --bg3: #0f1a38;
+    --accent: #00d4ff;
+    --accent2: #6c63ff;
+    --accent3: #ff6b35;
+    --text: #e8f0ff;
+    --muted: #7a8caa;
+    --card: #0d1530;
+    --border: rgba(0,212,255,0.15);
+    --border2: rgba(108,99,255,0.2);
+    --grad: linear-gradient(135deg, #00d4ff, #6c63ff);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans Bengali', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 3px; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(6,11,24,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+  }
+
+  /* SVG Logo */
+  .logo-svg { width: 44px; height: 44px; }
+
+  .nav-brand {
+    display: flex; flex-direction: column; line-height: 1;
+  }
+  .nav-brand .main { font-family: 'Teko', sans-serif; font-size: 22px; font-weight: 700; color: var(--accent); letter-spacing: 3px; }
+  .nav-brand .sub { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--muted); letter-spacing: 2px; }
+
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
+    padding: 8px 16px; border-radius: 8px; transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .nav-links a:hover { color: var(--accent); background: rgba(0,212,255,0.08); }
+
+  .nav-btn {
+    background: var(--grad); color: #fff; border: none; padding: 8px 20px;
+    border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+    font-family: 'Noto Sans Bengali', sans-serif; letter-spacing: 0.5px; transition: opacity 0.2s;
+  }
+  .nav-btn:hover { opacity: 0.85; }
+
+  /* ===== HERO SLIDER ===== */
+  #hero {
+    height: 100vh; position: relative; overflow: hidden; padding-top: 64px;
+  }
+
+  .slides-wrapper { position: relative; width: 100%; height: 100%; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.9s ease; pointer-events: none;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+
+  /* Slide backgrounds using Unsplash tech images */
+  .slide-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    filter: brightness(0.3) saturate(1.2);
+    transition: transform 8s ease;
+  }
+  .slide.active .slide-bg { transform: scale(1.05); }
+
+  .slide-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(6,11,24,0.7) 0%, rgba(11,18,40,0.5) 100%);
+  }
+
+  .slide-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 20px; max-width: 860px;
+  }
+
+  .slide-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.35);
+    border-radius: 50px; padding: 6px 20px; margin-bottom: 24px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 2px;
+  }
+  .slide-badge::before {
+    content: ''; width: 7px; height: 7px; background: var(--accent);
+    border-radius: 50%; animation: blink 1.5s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+  .slide-content h1 {
+    font-family: 'Teko', sans-serif; font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700; line-height: 1; letter-spacing: 2px;
+    margin-bottom: 16px; color: #fff;
+  }
+  .slide-content h1 .hl { color: var(--accent); }
+  .slide-content h1 .hl2 { color: #a78bfa; }
+  .slide-content h1 .hl3 { color: var(--accent3); }
+
+  .slide-content p {
+    font-size: clamp(1rem, 2.5vw, 1.25rem); color: rgba(232,240,255,0.8);
+    max-width: 640px; margin: 0 auto 28px; line-height: 1.8;
+  }
+
+  .slide-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-main {
+    background: var(--grad); color: #fff; border: none;
+    padding: 13px 32px; border-radius: 10px; font-size: 15px; font-weight: 700;
+    cursor: pointer; font-family: 'Noto Sans Bengali', sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,212,255,0.25);
+  }
+  .btn-main:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,212,255,0.35); }
+
+  .btn-ghost {
+    background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2);
+    padding: 13px 32px; border-radius: 10px; font-size: 15px; font-weight: 500;
+    cursor: pointer; font-family: 'Noto Sans Bengali', sans-serif; transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Slider controls */
+  .slider-nav {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 12px; z-index: 10;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .dot.active { background: var(--accent); transform: scale(1.4); box-shadow: 0 0 8px var(--accent); }
+
+  .slider-arrows {
+    position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between;
+    padding: 0 20px; z-index: 10; transform: translateY(-50%);
+  }
+  .arrow-btn {
+    width: 48px; height: 48px; background: rgba(0,212,255,0.1); border: 1px solid var(--border);
+    border-radius: 50%; color: var(--accent); font-size: 20px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .arrow-btn:hover { background: rgba(0,212,255,0.25); }
+
+  .slide-counter {
+    position: absolute; bottom: 36px; right: 40px; z-index: 10;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted);
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 90px 40px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .sec-head { text-align: center; margin-bottom: 60px; }
+  .sec-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent);
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .sec-tag::before, .sec-tag::after { content: '—'; color: var(--border2); }
+  .sec-head h2 { font-family: 'Teko', sans-serif; font-size: clamp(2rem,5vw,3rem); font-weight: 700; line-height: 1.1; }
+  .sec-head p { color: var(--muted); margin-top: 10px; font-size: 1rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+  /* ===== ABOUT ===== */
+  #about { background: var(--bg2); }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+  .about-left h2 {
+    font-family: 'Teko', sans-serif; font-size: clamp(2rem,4vw,2.8rem); font-weight: 700;
+    line-height: 1.2; margin-bottom: 20px;
+  }
+  .about-left h2 span { color: var(--accent); }
+  .about-left p { color: var(--muted); line-height: 1.9; margin-bottom: 14px; font-size: 0.95rem; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .tag {
+    background: rgba(0,212,255,0.07); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 14px; font-size: 12px; color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .about-right {
+    background: var(--card); border: 1px solid var(--border2);
+    border-radius: 20px; padding: 36px; position: relative; overflow: hidden;
+  }
+  .about-right::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; background: radial-gradient(circle, rgba(108,99,255,0.15), transparent);
+    border-radius: 50%;
+  }
+
+  .logo-big {
+    display: flex; flex-direction: column; align-items: center; margin-bottom: 28px;
+  }
+
+  /* Big Logo SVG */
+  .logo-large-svg { width: 90px; height: 90px; margin-bottom: 12px; }
+
+  .logo-name-big {
+    font-family: 'Teko', sans-serif; font-size: 2.5rem; font-weight: 700;
+    color: var(--accent); letter-spacing: 4px; line-height: 1;
+  }
+  .logo-subtitle { font-size: 0.75rem; color: var(--muted); letter-spacing: 2px; text-align: center; margin-top: 4px; }
+
+  .info-list { list-style: none; }
+  .info-list li {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.9rem; color: var(--muted);
+  }
+  .info-list li:last-child { border-bottom: none; }
+  .info-list li strong { color: var(--text); }
+  .info-icon { width: 28px; height: 28px; background: rgba(0,212,255,0.1); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+
+  .slogan-card {
+    background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(108,99,255,0.08));
+    border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    text-align: center; margin-top: 20px;
+    font-size: 0.9rem; color: var(--text); font-style: italic; line-height: 1.9;
+  }
+
+  /* ===== OBJECTIVES ===== */
+  #objectives { background: var(--bg); }
+
+  .obj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+  .obj-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px; position: relative; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .obj-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+  .obj-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--grad); transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+  }
+  .obj-card:hover::after { transform: scaleX(1); }
+
+  .obj-icon {
+    width: 52px; height: 52px; border-radius: 14px; font-size: 24px;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+  }
+  .obj-card h3 { font-family: 'Teko', sans-serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.5px; }
+  .obj-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.8; }
+
+  /* ===== POSITIONS / TEAM ===== */
+  #team { background: var(--bg3); }
+
+  .pos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+  .pos-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; gap: 14px;
+    transition: all 0.2s;
+  }
+  .pos-card:hover { border-color: var(--accent2); transform: translateX(5px); }
+
+  .pos-icon {
+    width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .pos-info h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 2px; }
+  .pos-info p { font-size: 0.78rem; color: var(--muted); }
+  .pos-count { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); background: rgba(0,212,255,0.1); padding: 2px 8px; border-radius: 4px; margin-top: 4px; display: inline-block; }
+
+  /* Member types */
+  .mem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 50px; }
+
+  .mem-card {
+    background: var(--card); border: 1px solid var(--border2);
+    border-radius: 14px; padding: 24px;
+  }
+  .mem-card .mem-type { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent2); letter-spacing: 2px; margin-bottom: 8px; }
+  .mem-card h3 { font-family: 'Teko', sans-serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 8px; }
+  .mem-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.8; }
+
+  /* ===== ACTIVITIES ===== */
+  #activities { background: var(--bg); }
+
+  .act-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+  .act-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px; display: flex; gap: 20px;
+    transition: all 0.2s;
+  }
+  .act-card:hover { border-color: var(--accent3); transform: translateY(-4px); }
+
+  .act-num {
+    font-family: 'Teko', sans-serif; font-size: 3rem; font-weight: 700;
+    color: rgba(108,99,255,0.3); line-height: 1; flex-shrink: 0;
+  }
+  .act-text h3 { font-family: 'Teko', sans-serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 6px; letter-spacing: 0.5px; }
+  .act-text p { color: var(--muted); font-size: 0.88rem; line-height: 1.8; }
+
+  /* ===== MEETINGS ===== */
+  #meetings { background: var(--bg2); }
+
+  .meet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+
+  .meet-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px; position: relative; overflow: hidden;
+  }
+  .meet-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--grad);
+  }
+  .meet-card h3 { font-family: 'Teko', sans-serif; font-size: 1.35rem; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.5px; }
+  .meet-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.8; }
+  .meet-card .freq { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-bottom: 10px; }
+
+  /* ===== CONDUCT ===== */
+  #conduct { background: var(--bg3); }
+
+  .conduct-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .conduct-list li {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 20px; display: flex; gap: 12px; align-items: flex-start;
+    font-size: 0.92rem; color: var(--muted); line-height: 1.7;
+  }
+  .conduct-list li::before {
+    content: '✓'; color: var(--accent); font-weight: 700; font-size: 1rem; flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* ===== FINANCE ===== */
+  #finance { background: var(--bg); }
+
+  .fin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .fin-card {
+    background: var(--card); border: 1px solid var(--border2);
+    border-radius: 14px; padding: 22px; font-size: 0.9rem; color: var(--muted); line-height: 1.8;
+  }
+  .fin-card h4 { color: var(--text); font-family: 'Teko', sans-serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.5px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--bg2); border-top: 1px solid var(--border);
+    padding: 60px 40px 30px; text-align: center;
+  }
+  .footer-logo-wrap { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 16px; }
+  .footer-name { font-family: 'Teko', sans-serif; font-size: 2rem; font-weight: 700; color: var(--accent); letter-spacing: 4px; }
+  .footer-tagline { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+  .footer-info { color: var(--muted); font-size: 0.85rem; line-height: 2.2; }
+  .footer-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; }
+
+  /* ===== DIVIDER ===== */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 60px 0; }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width: 768px) {
+    nav { padding: 0 16px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .slider-arrows { padding: 0 10px; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(30px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  .slide.active .slide-content { animation: fadeUp 0.8s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <!-- SVG Logo -->
+    <svg class="logo-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="44" height="44" rx="10" fill="url(#lg1)"/>
+      <text x="22" y="17" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" fill="white" text-anchor="middle">&lt;/&gt;</text>
+      <text x="22" y="29" font-family="JetBrains Mono, monospace" font-size="6" font-weight="700" fill="rgba(255,255,255,0.8)" text-anchor="middle">PC</text>
+      <text x="22" y="38" font-family="JetBrains Mono, monospace" font-size="5" fill="rgba(255,255,255,0.6)" text-anchor="middle">RPI</text>
+      <defs>
+        <linearGradient id="lg1" x1="0" y1="0" x2="44" y2="44">
+          <stop offset="0%" stop-color="#6c63ff"/>
+          <stop offset="100%" stop-color="#00d4ff"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="nav-brand">
+      <span class="main">PC-RPI</span>
+      <span class="sub">PROGRAMMING CLUB</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#about">পরিচয়</a>
+    <a href="#objectives">উদ্দেশ্য</a>
+    <a href="#team">টিম</a>
+    <a href="#activities">কার্যক্রম</a>
+    <a href="#meetings">সভা</a>
+  </div>
+  <button class="nav-btn" onclick="window.location.href='https://forms.gle/uP3twwYoMk9LZZvc9'">>যোগ দিন</button>
+</nav>
+
+<!-- ===== HERO SLIDER ===== -->
+<section id="hero" style="padding:0;">
+  <div class="slides-wrapper">
+
+    <!-- Slide 1: Code / Programming -->
+    <div class="slide active" id="s0">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1600&q=80');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-badge">প্রতিষ্ঠা ২০২৫</div>
+        <h1>Programming<br><span class="hl">Club RPI</span></h1>
+        <p>Rangpur Polytechnic Institute-এর কম্পিউটার সায়েন্স বিভাগের শিক্ষার্থীদের জন্য একটি অলাভজনক প্রযুক্তি ক্লাব।</p>
+        <div class="slide-btns">
+          <button class="btn-main" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">ক্লাব সম্পর্কে জানুন</button>
+          <button class="btn-ghost" onclick="document.getElementById('activities').scrollIntoView({behavior:'smooth'})">কার্যক্রম দেখুন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: AI / Tech circuit -->
+    <div class="slide" id="s1">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600&q=80');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-badge">আমাদের লক্ষ্য</div>
+        <h1>শেখো। <span class="hl2">শেয়ার</span><br>করো। <span class="hl">সৃষ্টি করো।</span></h1>
+        <p>ভয় নয়, প্রোগ্রামিং মানেই জয়ের পরিচয়।<br>একসাথে শিখি, শেখাই, গড়ি একসাথে।</p>
+        <div class="slide-btns">
+          <button class="btn-main" onclick="document.getElementById('objectives').scrollIntoView({behavior:'smooth'})">উদ্দেশ্য পড়ুন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Laptop / Developer workspace -->
+    <div class="slide" id="s2">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&q=80');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-badge">সপ্তাহে ৩ দিন</div>
+        <h1>কোডিং <span class="hl3">সেশন</span> &<br><span class="hl">প্রজেক্ট</span> বিল্ড</h1>
+        <p>প্র্যাকটিক্যাল প্রজেক্ট, ওয়েব ডেভেলপমেন্ট, অ্যাপ মেকিং — হাতে-কলমে শেখার সুযোগ প্রতি সপ্তাহে।</p>
+        <div class="slide-btns">
+          <button class="btn-main" onclick="document.getElementById('activities').scrollIntoView({behavior:'smooth'})">কার্যক্রম দেখুন</button>
+          <button class="btn-ghost" onclick="document.getElementById('meetings').scrollIntoView({behavior:'smooth'})">মিটিং শিডিউল</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: Competition / hackathon -->
+    <div class="slide" id="s3">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1600&q=80');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-badge">প্রতিযোগিতা</div>
+        <h1><span class="hl">হ্যাকাথন</span> &<br><span class="hl2">কনটেস্ট</span></h1>
+        <p>স্থানীয় ও জাতীয় প্রোগ্রামিং প্রতিযোগিতায় অংশগ্রহণের সুযোগ। নিজেকে প্রমাণ করুন, দলকে এগিয়ে নিন।</p>
+        <div class="slide-btns">
+          <button class="btn-main" onclick="document.getElementById('team').scrollIntoView({behavior:'smooth'})">দলের পরিচয়</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: Future tech -->
+    <div class="slide" id="s4">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&q=80');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-badge">ভবিষ্যৎ</div>
+        <h1>ক্যারিয়ার <span class="hl">গাইড</span><br>& <span class="hl2">স্কিল বিল্ড</span></h1>
+        <p>সফট স্কিল, টেক স্কিল, ক্যারিয়ার পরিকল্পনা — RPI থেকেই শুরু হোক স্বপ্নের যাত্রা।</p>
+        <div class="slide-btns">
+          <button class="btn-main" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">আরো জানুন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrows -->
+    <div class="slider-arrows">
+      <button class="arrow-btn" id="prevBtn">&#8592;</button>
+      <button class="arrow-btn" id="nextBtn">&#8594;</button>
+    </div>
+
+    <!-- Dots -->
+    <div class="slider-nav">
+      <div class="dot active" onclick="goTo(0)"></div>
+      <div class="dot" onclick="goTo(1)"></div>
+      <div class="dot" onclick="goTo(2)"></div>
+      <div class="dot" onclick="goTo(3)"></div>
+      <div class="dot" onclick="goTo(4)"></div>
+    </div>
+
+    <div class="slide-counter" id="sctr">01 / 05</div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">পরিচয়</div>
+      <h2>আমরা কারা?</h2>
+      <p>একটি অলাভজনক, শিক্ষামূলক ও প্রযুক্তিনির্ভর ক্লাব — Rangpur Polytechnic Institute থেকে।</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-left">
+        <h2>Programming Club — <span>RPI</span></h2>
+        <p>PC-RPI হলো Rangpur Polytechnic Institute (RPI)-এর কম্পিউটার সায়েন্স অ্যান্ড টেকনোলজি বিভাগের শিক্ষার্থীদের উদ্যোগে ২০২৫ সালে প্রতিষ্ঠিত একটি ক্লাব।</p>
+        <p>এই ক্লাবের মূল উদ্দেশ্য হলো শিক্ষার্থীদের প্রোগ্রামিংয়ের ভয় দূর করা এবং তাদের দক্ষ প্রোগ্রামার হিসেবে গড়ে তোলা। <strong>"শেখো, শেয়ার করো, সৃষ্টি করো"</strong> — এই মূলনীতিতে আমরা বিশ্বাস করি।</p>
+        <p>ইনস্টিটিউটের যেকোনো শিক্ষার্থী এই ক্লাবে যোগ দিতে পারবেন। দুর্বল হলেও কোনো সমস্যা নেই — শেখার ইচ্ছাই যথেষ্ট।</p>
+        <div class="tags">
+          <span class="tag">Non-Profit</span>
+          <span class="tag">Educational</span>
+          <span class="tag">Tech-Oriented</span>
+          <span class="tag">Rangpur, BD</span>
+          <span class="tag">Est. 2025</span>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <div class="logo-big">
+          <!-- Large Logo SVG -->
+          <svg class="logo-large-svg" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="90" height="90" rx="22" fill="url(#lgg)"/>
+            <!-- Code brackets -->
+            <text x="45" y="34" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="white" text-anchor="middle">&lt;/&gt;</text>
+            <!-- PC text -->
+            <text x="45" y="58" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="rgba(255,255,255,0.95)" text-anchor="middle">PC</text>
+            <!-- RPI -->
+            <text x="45" y="74" font-family="JetBrains Mono, monospace" font-size="10" fill="rgba(255,255,255,0.7)" text-anchor="middle">RPI</text>
+            <defs>
+              <linearGradient id="lgg" x1="0" y1="0" x2="90" y2="90">
+                <stop offset="0%" stop-color="#6c63ff"/>
+                <stop offset="50%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#00d4ff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="logo-name-big">PC-RPI</div>
+          <div class="logo-subtitle">PROGRAMMING CLUB — RPI</div>
+        </div>
+
+        <ul class="info-list">
+          <li><div class="info-icon">📍</div><div><strong>প্রতিষ্ঠান:</strong> Rangpur Polytechnic Institute</div></li>
+          <li><div class="info-icon">🏛️</div><div><strong>বিভাগ:</strong> Computer Science & Technology</div></li>
+          <li><div class="info-icon">📅</div><div><strong>প্রতিষ্ঠা:</strong> ২০২৫ (১৪৪৭ হিজরি)</div></li>
+          <li><div class="info-icon">🌐</div><div><strong>ধরন:</strong> Non-Profit, Educational</div></li>
+          <li><div class="info-icon">📌</div><div><strong>স্লোগান:</strong> Learn, Share, Create</div></li>
+        </ul>
+
+        <div class="slogan-card">
+          "একসাথে শিখি, শেখাই, গড়ি একসাথে —<br>ভয় নয়, প্রোগ্রামিং মানেই জয়ের পরিচয়।"
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OBJECTIVES ===== -->
+<section id="objectives">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">উদ্দেশ্য</div>
+      <h2>আমরা কী করতে চাই?</h2>
+      <p>PC-RPI-এর প্রধান লক্ষ্যসমূহ — গঠনতন্ত্র ধারা ১.৮ অনুযায়ী।</p>
+    </div>
+    <div class="obj-grid">
+      <div class="obj-card">
+        <div class="obj-icon" style="background:rgba(0,212,255,0.1);">💡</div>
+        <h3>ভয় দূর করা</h3>
+        <p>শিক্ষার্থীদের প্রোগ্রামিংয়ের ভয় দূর করে যুক্তি ও সমস্যা সমাধানের দক্ষতা বৃদ্ধি করা।</p>
+      </div>
+      <div class="obj-card">
+        <div class="obj-icon" style="background:rgba(108,99,255,0.1);">🏆</div>
+        <h3>প্রতিযোগিতা</h3>
+        <p>প্রতিযোগিতামূলক প্রোগ্রামিং, ওয়েব, অ্যাপ ও সফটওয়্যার ডেভেলপমেন্টে আগ্রহ সৃষ্টি করা।</p>
+      </div>
+      <div class="obj-card">
+        <div class="obj-icon" style="background:rgba(255,107,53,0.1);">🤝</div>
+        <h3>টিমওয়ার্ক</h3>
+        <p>সদস্যদের প্র্যাকটিক্যাল প্রজেক্টে যুক্ত করা ও দলগত কাজের দক্ষতা শেখানো।</p>
+      </div>
+      <div class="obj-card">
+        <div class="obj-icon" style="background:rgba(0,212,255,0.1);">🌐</div>
+        <h3>জাতীয় প্রতিযোগিতা</h3>
+        <p>স্থানীয় ও জাতীয় প্রতিযোগিতায় অংশগ্রহণের সুযোগ তৈরি করা।</p>
+      </div>
+      <div class="obj-card">
+        <div class="obj-icon" style="background:rgba(108,99,255,0.1);">🔬</div>
+        <h3>টেক কালচার</h3>
+        <p>ইনস্টিটিউটের শিক্ষার্থীদের মধ্যে প্রযুক্তি সংস্কৃতি (Tech Culture) গড়ে তোলা।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section id="team">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">কমিটি</div>
+      <h2>ক্লাব কাঠামো</h2>
+      <p>গঠনতন্ত্র ধারা ৩ অনুযায়ী পদ ও দায়িত্ব বিতরণ।</p>
+    </div>
+
+    <div class="pos-grid">
+      <div class="pos-card">
+        <div class="pos-icon">👑</div>
+        <div class="pos-info">
+          <h4>সভাপতি (President)</h4>
+          <p>সামগ্রিক নেতৃত্ব ও পরিচালনা</p>
+          <span class="pos-count">১ জন</span>
+        </div>
+      </div>
+      <div class="pos-card">
+        <div class="pos-icon">⭐</div>
+        <div class="pos-info">
+          <h4>সহ-সভাপতি (VP)</h4>
+          <p>সভাপতির অনুপস্থিতিতে দায়িত্ব পালন</p>
+          <span class="pos-count">১ জন</span>
+        </div>
+      </div>
+      <div class="pos-card">
+        <div class="pos-icon">📋</div>
+        <div class="pos-info">
+          <h4>সাধারণ সম্পাদক</h4>
+          <p>দৈনন্দিন কার্যক্রম পরিচালনা</p>
+          <span class="pos-count">১ জন</span>
+        </div>
+      </div>
+      <div class="pos-card">
+        <div class="pos-icon">💰</div>
+        <div class="pos-info">
+          <h4>কোষাধ্যক্ষ (Treasurer)</h4>
+          <p>আর্থিক লেনদেন ও হিসাব সংরক্ষণ</p>
+          <span class="pos-count">১ জন</span>
+        </div>
+      </div>
+      <div class="pos-card">
+        <div class="pos-icon">⚙️</div>
+        <div class="pos-info">
+          <h4>Technical Coordinator</h4>
+          <p>কোডিং সেশন ও প্রজেক্ট পরিচালনা</p>
+          <span class="pos-count">২ জন</span>
+        </div>
+      </div>
+      <div class="pos-card">
+        <div class="pos-icon">🎯</div>
+        <div class="pos-info">
+          <h4>Event Manager</h4>
+          <p>ইভেন্ট পরিকল্পনা ও বাস্তবায়ন</p>
+          <span class="pos-count">২ জন</span>
+        </div>
+      </div>
+      <div class="pos-card">
+        <div class="pos-icon">📢</div>
+        <div class="pos-info">
+          <h4>PR Secretary</h4>
+          <p>প্রচার, মিডিয়া ও সোশ্যাল মিডিয়া</p>
+          <span class="pos-count">২ জন</span>
+        </div>
+      </div>
+      <div class="pos-card">
+        <div class="pos-icon">👥</div>
+        <div class="pos-info">
+          <h4>দলনেতা (Group Leader)</h4>
+          <p>গ্রুপের শিক্ষার্থীদের গাইড করা</p>
+          <span class="pos-count">প্রয়োজন অনুযায়ী</span>
+        </div>
+      </div>
+      <div class="pos-card">
+        <div class="pos-icon">🎓</div>
+        <div class="pos-info">
+          <h4>উপদেষ্টা (Advisor)</h4>
+          <p>শিক্ষক ও অভিজ্ঞ সাবেক সদস্য</p>
+          <span class="pos-count">প্রয়োজন অনুযায়ী</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="sec-head">
+      <div class="sec-tag">সদস্যপদ</div>
+      <h2>সদস্যের প্রকারভেদ</h2>
+    </div>
+    <div class="mem-grid">
+      <div class="mem-card">
+        <div class="mem-type">TYPE 01</div>
+        <h3>General Member</h3>
+        <p>নতুন যোগদানকারী শিক্ষার্থী। শুধু আগ্রহ ও শেখার মানসিকতা থাকলেই চলবে। দুর্বল হলেও সমস্যা নেই।</p>
+      </div>
+      <div class="mem-card">
+        <div class="mem-type">TYPE 02</div>
+        <h3>Active Member</h3>
+        <p>নিয়মিত কার্যক্রমে অংশগ্রহণকারী সদস্য। নির্বাচনে প্রার্থী হওয়া ও ভোট দেওয়ার অধিকার আছে।</p>
+      </div>
+      <div class="mem-card">
+        <div class="mem-type">TYPE 03</div>
+        <h3>Executive Member</h3>
+        <p>নির্বাচিত কমিটির সদস্য এবং টিম লিডার। ক্লাব পরিচালনার মূল দায়িত্বে থাকেন।</p>
+      </div>
+      <div class="mem-card">
+        <div class="mem-type">TYPE 04</div>
+        <h3>Advisor Member</h3>
+        <p>শিক্ষক ও অভিজ্ঞ সাবেক সদস্য। পরামর্শ দেন, তবে ভোটাধিকার নেই।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACTIVITIES ===== -->
+<section id="activities">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">কার্যক্রম</div>
+      <h2>আমরা কী করি?</h2>
+      <p>গঠনতন্ত্র ধারা ৭ অনুযায়ী ক্লাবের নিয়মিত কার্যক্রমসমূহ।</p>
+    </div>
+    <div class="act-grid">
+      <div class="act-card">
+        <div class="act-num">01</div>
+        <div class="act-text">
+          <h3>কোডিং সেশন</h3>
+          <p>সপ্তাহে ৩ দিন প্রোগ্রামিং প্র্যাকটিস ও দক্ষতা উন্নয়নের জন্য নিয়মিত কোডিং ক্লাস।</p>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-num">02</div>
+        <div class="act-text">
+          <h3>প্রজেক্ট ডেভেলপমেন্ট</h3>
+          <p>প্র্যাকটিক্যাল প্রজেক্ট তৈরি ও প্রদর্শনী — ওয়েব, অ্যাপ ও সফটওয়্যার।</p>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-num">03</div>
+        <div class="act-text">
+          <h3>ওয়ার্কশপ ও সেমিনার</h3>
+          <p>টেকনিক্যাল সেশন ও জ্ঞান ভাগাভাগির বিশেষ অনুষ্ঠান। বিশেষজ্ঞদের সাথে সরাসরি কথা বলার সুযোগ।</p>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-num">04</div>
+        <div class="act-text">
+          <h3>প্রোগ্রামিং কনটেস্ট</h3>
+          <p>প্রতিযোগিতামূলক প্রোগ্রামিং ও হ্যাকাথন ইভেন্ট। স্থানীয় ও জাতীয় পর্যায়ে অংশগ্রহণ।</p>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-num">05</div>
+        <div class="act-text">
+          <h3>ক্যারিয়ার গাইডলাইন</h3>
+          <p>ভবিষ্যতের ক্যারিয়ারের জন্য সফট স্কিল সেশন, ইন্টারভিউ প্রস্তুতি ও গাইডলাইন।</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MEETINGS ===== -->
+<section id="meetings">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">সভাসমূহ</div>
+      <h2>মিটিং শিডিউল</h2>
+      <p>গঠনতন্ত্র ধারা ৫ অনুযায়ী সভার নিয়মাবলী।</p>
+    </div>
+    <div class="meet-grid">
+      <div class="meet-card">
+        <div class="freq">প্রতি সপ্তাহে</div>
+        <h3>সাপ্তাহিক সভা</h3>
+        <p>টিম লিডারদের নিয়ে প্রতিটি গ্রুপের অগ্রগতি, শেখার অবস্থা ও সমস্যা আলোচনা। Technical Coordinator পরিচালনা করবেন।</p>
+      </div>
+      <div class="meet-card">
+        <div class="freq">প্রতি মাসে</div>
+        <h3>মাসিক সভা</h3>
+        <p>সকল Executive Members-এর উপস্থিতিতে চলমান কার্যক্রম, আর্থিক প্রতিবেদন ও ইভেন্ট পরিকল্পনা পর্যালোচনা।</p>
+      </div>
+      <div class="meet-card">
+        <div class="freq">প্রতি ৬ মাসে</div>
+        <h3>অর্ধ-বার্ষিক সভা</h3>
+        <p>সকল সদস্যদের নিয়ে বৃহৎ সভা। গত ৬ মাসের কার্যক্রম পর্যালোচনা, পুরস্কার প্রদান ও ভবিষ্যৎ পরিকল্পনা।</p>
+      </div>
+      <div class="meet-card">
+        <div class="freq">প্রয়োজনে</div>
+        <h3>বিশেষ সভা</h3>
+        <p>সভাপতি, সহ-সভাপতি বা সাধারণ সম্পাদক যেকোনো সময় বিশেষ সভা ডাকতে পারবেন। কমপক্ষে ৩ দিন আগে নোটিশ দিতে হবে।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONDUCT ===== -->
+<section id="conduct" style="background:var(--bg3);">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">আচরণবিধি</div>
+      <h2>সদস্যদের নিয়মকানুন</h2>
+      <p>গঠনতন্ত্র ধারা ৮ — সকল সদস্যকে এই নিয়মগুলো মেনে চলতে হবে।</p>
+    </div>
+    <ul class="conduct-list">
+      <li>সকল সদস্যের প্রতি সম্মানজনক আচরণ বজায় রাখা।</li>
+      <li>ক্লাবের অভ্যন্তরীণ তথ্য, সিদ্ধান্ত বা বিতর্ক বাইরে প্রকাশ না করা।</li>
+      <li>ক্লাবের নাম ব্যবহার করে কোনো ব্যক্তিগত সুবিধা গ্রহণ না করা।</li>
+      <li>অন্য সদস্যের কাজ বা ধারণা চুরি না করা (Academic Integrity বজায় রাখা)।</li>
+      <li>ক্লাবের সম্পদ ও যন্ত্রপাতি যত্নসহকারে ব্যবহার করা।</li>
+      <li>বিনা কারণে ধারাবাহিকভাবে ৩টি সভায় অনুপস্থিত না থাকা।</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== FINANCE ===== -->
+<section id="finance">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-tag">আর্থিক নীতি</div>
+      <h2>তহবিল ব্যবস্থাপনা</h2>
+      <p>গঠনতন্ত্র ধারা ৬ — ক্লাবের আর্থিক নীতিমালা।</p>
+    </div>
+    <div class="fin-grid">
+      <div class="fin-card">
+        <h4>তহবিলের উৎস</h4>
+        <p>ইনস্টিটিউট অনুদান, স্পনসর, সদস্য ফি এবং বাইরের অনুদান থেকে ক্লাবের তহবিল গঠিত হবে।</p>
+      </div>
+      <div class="fin-card">
+        <h4>অনুমোদন বাধ্যতামূলক</h4>
+        <p>সকল আর্থিক লেনদেনের আগে কার্যনির্বাহী কমিটির অনুমোদন নিতে হবে। সভাপতি ও সাধারণ সম্পাদকের সম্মতি প্রয়োজন।</p>
+      </div>
+      <div class="fin-card">
+        <h4>মাসিক প্রতিবেদন</h4>
+        <p>কোষাধ্যক্ষ প্রতি মাসে আয়-ব্যয়ের হিসাব তৈরি করবেন এবং সভায় প্রতিবেদন আকারে উপস্থাপন করবেন।</p>
+      </div>
+      <div class="fin-card">
+        <h4>স্বচ্ছতা ও নিরীক্ষা</h4>
+        <p>তহবিল ব্যবহারে স্বচ্ছতা বজায় রাখতে সকল নথি সংরক্ষণ করতে হবে। বার্ষিক আর্থিক অডিট অর্ধ-বার্ষিক সভায় উপস্থাপন করা হবে।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo-wrap">
+    <svg width="40" height="40" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="44" height="44" rx="10" fill="url(#flg)"/>
+      <text x="22" y="17" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" fill="white" text-anchor="middle">&lt;/&gt;</text>
+      <text x="22" y="29" font-family="JetBrains Mono, monospace" font-size="6" font-weight="700" fill="rgba(255,255,255,0.8)" text-anchor="middle">PC</text>
+      <text x="22" y="38" font-family="JetBrains Mono, monospace" font-size="5" fill="rgba(255,255,255,0.6)" text-anchor="middle">RPI</text>
+      <defs>
+        <linearGradient id="flg" x1="0" y1="0" x2="44" y2="44">
+          <stop offset="0%" stop-color="#6c63ff"/>
+          <stop offset="100%" stop-color="#00d4ff"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="footer-name">PC-RPI</div>
+  </div>
+  <div class="footer-tagline">Programming Club — Rangpur Polytechnic Institute</div>
+  <div class="footer-info">
+    <div>📍 Rangpur Polytechnic Institute, Rangpur, Bangladesh</div>
+    <div>🏛️ Computer Science & Technology Department</div>
+    <div>📅 প্রতিষ্ঠা: ২০২৫ সাল (১৪৪৭ হিজরি)</div>
+    <div>💬 স্লোগান: শেখো, শেয়ার করো, সৃষ্টি করো</div>
+  </div>
+  <div class="footer-bottom">PC-RPI © 2025 — Learn, Share, Create</div>
+</footer>
+
+<!-- ===== SLIDER JS ===== -->
+<script>
+  var cur = 0, total = 5, timer;
+  var slides = document.querySelectorAll('.slide');
+  var dots = document.querySelectorAll('.dot');
+  var ctr = document.getElementById('sctr');
+
+  function goTo(n) {
+    slides[cur].classList.remove('active');
+    dots[cur].classList.remove('active');
+    cur = (n + total) % total;
+    slides[cur].classList.add('active');
+    dots[cur].classList.add('active');
+    ctr.textContent = (cur < 9 ? '0' : '') + (cur + 1) + ' / 0' + total;
+    clearInterval(timer);
+    timer = setInterval(function(){ goTo(cur + 1); }, 5000);
+  }
+
+  document.getElementById('nextBtn').onclick = function(){ goTo(cur + 1); };
+  document.getElementById('prevBtn').onclick = function(){ goTo(cur - 1); };
+
+  timer = setInterval(function(){ goTo(cur + 1); }, 5000);
+
+  // Keyboard nav
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight') goTo(cur + 1);
+    if(e.key === 'ArrowLeft') goTo(cur - 1);
+  });
+</script>
+
+</body>
+</html>
