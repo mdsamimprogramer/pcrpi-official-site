@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* ===== CUSTOM THEME (Tailwind v4) ===== */
+@theme {
+  --color-bg: #060b18;
+  --color-bg2: #0b1228;
+  --color-bg3: #0f1a38;
+  --color-accent: #00d4ff;
+  --color-accent2: #6c63ff;
+  --color-accent3: #ff6b35;
+  --color-text: #e8f0ff;
+  --color-muted: #7a8caa;
+  --color-card: #0d1530;
+  --color-border: rgba(0, 212, 255, 0.15);
+  --color-border2: rgba(108, 99, 255, 0.2);
+
+  --font-teko: 'Teko', sans-serif;
+  --font-bengali: 'Noto Sans Bengali', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ===== BASE STYLES ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-bengali);
+  overflow-x: hidden;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-accent2); border-radius: 3px; }
+
+/* ===== UTILITIES ===== */
+.gradient-text {
+  background: linear-gradient(135deg, #00d4ff, #6c63ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-alt {
+  background: linear-gradient(135deg, #6c63ff, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Conduct checkmark */
+.conduct-check::before {
+  content: '✓';
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Glow effects matching original */
+.about-glow::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(108, 99, 255, 0.15), transparent);
+  border-radius: 50%;
+}
